@@ -2,6 +2,19 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+  <script>
+/* Abre sempre no topo: ignora #carta no link e a rolagem salva pelo navegador. */
+(() => {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  let interagiu = false;
+  const marcar = () => { interagiu = true; };
+  ['pointerdown', 'touchstart', 'wheel', 'keydown', 'click'].forEach((e) => addEventListener(e, marcar, { once: true, passive: true, capture: true }));
+  const topo = () => { if (!interagiu) scrollTo({ top: 0, left: 0, behavior: 'instant' }); };
+  addEventListener('DOMContentLoaded', topo, { once: true });
+  addEventListener('load', topo, { once: true });
+})();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#281517">
   <meta name="description" content="Um pequeno presente de Natal, feito com carinho para Emile.">
